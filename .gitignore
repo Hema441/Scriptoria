@@ -1,0 +1,32 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# SQLite3 & Vector stores
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+backend/vector_store/
+backend/uploads/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

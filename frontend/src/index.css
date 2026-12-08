@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-script: 'Courier Prime', 'Courier New', monospace;
+
+    /* Dark Mode Design Tokens */
+    --bg-main: #100B0C;
+    --bg-card: #171014;
+    --bg-secondary: #120F1C;
+    --text-primary: #FFFFFF;
+    --text-secondary: #C9C0C0;
+    --accent-purple: #9415E8;
+    --accent-gold: #E9B76B;
+    --accent-rose: #C65B9D;
+    --border-subtle: rgba(233, 183, 107, 0.22);
+  }
+
+  html[data-theme="light"] {
+    /* Light Mode Design Tokens */
+    --bg-main: #F8F6FA;
+    --bg-card: #FFFFFF;
+    --bg-secondary: #F0EBF4;
+    --text-primary: #24152D;
+    --text-secondary: #6F6475;
+    --accent-purple: #9415E8;
+    --accent-gold: #B8863B;
+    --accent-rose: #C65B9D;
+    --border-subtle: #E2D9EA;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2446;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #F0EBF4;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #D0C2DC;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #9415E8;
+}
+
+/* Global Light Mode Surface & Typography Tokens */
+html[data-theme="light"] body {
+  background-color: #F8F6FA !important;
+  color: #24152D !important;
+}
+
+html[data-theme="light"] .bg-\[\#07060b\],
+html[data-theme="light"] .bg-\[\#06050a\],
+html[data-theme="light"] .bg-\[\#100B0C\],
+html[data-theme="light"] .bg-\[\#09070B\] {
+  background-color: #F8F6FA !important;
+}
+
+html[data-theme="light"] .bg-\[\#0d0b14\],
+html[data-theme="light"] .bg-\[\#0d0b14\]\/95,
+html[data-theme="light"] .bg-\[\#0d0b14\]\/90,
+html[data-theme="light"] .bg-\[\#0d0b14\]\/80,
+html[data-theme="light"] .bg-\[\#0d0b14\]\/70,
+html[data-theme="light"] .bg-\[\#0a0810\],
+html[data-theme="light"] .bg-\[\#0b0912\],
+html[data-theme="light"] .bg-\[\#12101a\],
+html[data-theme="light"] .bg-\[\#141016\]\/95,
+html[data-theme="light"] .bg-\[\#120E14\]\/\[0\.97\],
+html[data-theme="light"] .bg-\[\#171014\]\/78,
+html[data-theme="light"] .bg-\[\#171014\]\/85,
+html[data-theme="light"] .bg-\[\#171014\]\/80 {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 6px 24px rgba(36, 21, 45, 0.06);
+}
+
+html[data-theme="light"] .bg-\[\#120f1c\],
+html[data-theme="light"] .bg-\[\#120f1c\]\/80,
+html[data-theme="light"] .bg-\[\#120f1c\]\/70,
+html[data-theme="light"] .bg-\[\#120f1c\]\/60,
+html[data-theme="light"] .bg-\[\#120f1c\]\/50,
+html[data-theme="light"] .bg-zinc-900,
+html[data-theme="light"] .bg-zinc-950 {
+  background-color: #F0EBF4 !important;
+}
+
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-zinc-100,
+html[data-theme="light"] .text-zinc-200 {
+  color: #24152D !important;
+}
+
+html[data-theme="light"] .text-zinc-300,
+html[data-theme="light"] .text-zinc-400,
+html[data-theme="light"] .text-zinc-500,
+html[data-theme="light"] .text-\[\#C9C0C0\] {
+  color: #6F6475 !important;
+}
+
+html[data-theme="light"] .border-zinc-800,
+html[data-theme="light"] .border-zinc-800\/90,
+html[data-theme="light"] .border-zinc-800\/80,
+html[data-theme="light"] .border-zinc-700 {
+  border-color: #E2D9EA !important;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background-color: #FFFFFF !important;
+  color: #24152D !important;
+  border-color: #D7CCE1 !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #8E8296 !important;
+}
