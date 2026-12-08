@@ -19,7 +19,7 @@ def _normalize_pg_url(target: str) -> str:
 def db_session(db_path: str):
     """Yield a SQLite or PostgreSQL session transparently based on target / DATABASE_URL."""
     pg_env = os.getenv("DATABASE_URL", "").strip()
-    target = pg_env if (pg_env and not str(db_path).endswith(".db")) else db_path
+    target = pg_env if _is_postgres_target(pg_env) else db_path
     if _is_postgres_target(target):
         from app.db.postgres import postgres_db_session
 
@@ -30,7 +30,7 @@ def db_session(db_path: str):
 def init_db(db_path: str) -> None:
     """Initialize SQLite or PostgreSQL schema idempotently."""
     pg_env = os.getenv("DATABASE_URL", "").strip()
-    target = pg_env if (pg_env and not str(db_path).endswith(".db")) else db_path
+    target = pg_env if _is_postgres_target(pg_env) else db_path
     if _is_postgres_target(target):
         from app.db.postgres import init_postgres_db
 

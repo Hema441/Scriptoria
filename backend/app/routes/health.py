@@ -10,7 +10,7 @@ def health_check():
     """Verify API and configured database connectivity."""
     db_path = current_app.config["SQLITE_DB_PATH"]
     pg_env = os.getenv("DATABASE_URL", "").strip()
-    target = pg_env if (pg_env and not str(db_path).endswith(".db")) else db_path
+    target = pg_env if _is_postgres_target(pg_env) else db_path
     backend_name = "postgresql" if _is_postgres_target(target) else "sqlite3"
 
     db_conn_status = "ok"
