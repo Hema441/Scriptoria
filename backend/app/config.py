@@ -32,10 +32,15 @@ class Config:
         if origin.strip()
     ]
 
-    # SQLite3
+    # SQLite3 (local default) / PostgreSQL (production via DATABASE_URL)
     SQLITE_DB_PATH = os.getenv(
         "SQLITE_DB_PATH", str(BASE_DIR / "data" / "scriptoria.db")
     )
+    _raw_db_url = os.getenv("DATABASE_URL", "").strip()
+    if _raw_db_url.startswith("postgres://"):
+        _raw_db_url = "postgresql://" + _raw_db_url[len("postgres://"):]
+    DATABASE_URL = _raw_db_url
+    DB_URI_OR_PATH = DATABASE_URL or SQLITE_DB_PATH
 
     # Groq Cloud API
     GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")

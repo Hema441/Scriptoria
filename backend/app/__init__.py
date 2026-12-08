@@ -1,5 +1,6 @@
 from flask import Flask
 from flask_cors import CORS
+from werkzeug.middleware.proxy_fix import ProxyFix
 from app.config import Config
 from app.db import init_db
 from app.routes import (
@@ -26,6 +27,7 @@ def create_app(config_class=Config) -> Flask:
     """Create and configure the Scriptoria Flask application."""
     app = Flask(__name__)
     app.config.from_object(config_class)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
     CORS(
         app,
@@ -33,7 +35,7 @@ def create_app(config_class=Config) -> Flask:
         supports_credentials=True,
     )
 
-    init_db(app.config["SQLITE_DB_PATH"])
+    init_db(app.config.get("DB_URI_OR_PATH") or app.config["SQLITE_DB_PATH"])
     app.register_blueprint(health_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(projects_bp)
