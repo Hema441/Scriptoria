@@ -28,7 +28,10 @@ class Config:
     # CORS
     CORS_ORIGINS = [
         origin.strip()
-        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+        for origin in os.getenv(
+            "CORS_ORIGINS",
+            "http://localhost:5173,https://scriptoria-sigma.vercel.app",
+        ).split(",")
         if origin.strip()
     ]
 
