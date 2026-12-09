@@ -1,5 +1,6 @@
 import json
 import re
+from groq import BadRequestError
 from app.config import Config
 from app.services.groq_service import get_groq_client
 
@@ -179,16 +180,28 @@ def _analyze_prop_batch(
         + "\n---\n".join(scene_texts)
     )
 
-    completion = client.chat.completions.create(
-        model=model,
-        messages=[
+    create_kwargs = {
+        "model": model,
+        "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.25,
-        max_tokens=MAX_PROP_TOKENS,
-        response_format={"type": "json_object"},
-    )
+        "temperature": 0.25,
+        "max_tokens": MAX_PROP_TOKENS,
+        "response_format": {"type": "json_object"},
+    }
+    if "gpt-oss" in model.lower():
+        create_kwargs["reasoning_format"] = "parsed"
+
+    try:
+        completion = client.chat.completions.create(**create_kwargs)
+    except BadRequestError as exc:
+        err_text = str(exc).lower()
+        if not any(k in err_text for k in ("json_validate_failed", "response_format")):
+            raise
+        create_kwargs.pop("response_format", None)
+        create_kwargs.pop("reasoning_format", None)
+        completion = client.chat.completions.create(**create_kwargs)
 
     parsed = _parse_json_object((completion.choices[0].message.content or "").strip())
     raw_props = parsed.get("props")
