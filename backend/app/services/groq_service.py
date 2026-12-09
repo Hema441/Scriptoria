@@ -396,18 +396,33 @@ def generate_characters(
         f"Generate exactly {count} complete character profiles in strict JSON."
     )
 
-    completion = client.chat.completions.create(
-        model=model,
-        messages=[
+    create_kwargs = {
+        "model": model,
+        "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.75,
-        max_tokens=800,
-        response_format={"type": "json_object"},
-    )
+        "temperature": 0.75,
+        "max_tokens": 800,
+        "response_format": {"type": "json_object"},
+    }
+    if "gpt-oss" in model.lower():
+        create_kwargs["reasoning_format"] = "parsed"
+
+    try:
+        completion = client.chat.completions.create(**create_kwargs)
+    except BadRequestError as exc:
+        err_text = str(exc).lower()
+        if not any(k in err_text for k in ("json_validate_failed", "response_format")):
+            raise
+        create_kwargs.pop("response_format", None)
+        create_kwargs.pop("reasoning_format", None)
+        completion = client.chat.completions.create(**create_kwargs)
 
     raw_content = (completion.choices[0].message.content or "").strip()
+    if raw_content.startswith("```"):
+        raw_content = re.sub(r"^```(?:json)?\s*\n?", "", raw_content, flags=re.IGNORECASE)
+        raw_content = re.sub(r"\n?```\s*$", "", raw_content).strip()
     if not raw_content:
         raise ValueError("Groq returned an empty character response.")
 
