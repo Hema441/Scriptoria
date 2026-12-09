@@ -178,6 +178,11 @@ def _handle_groq_error(exc: Exception, context: str):
             400,
         )
     if isinstance(exc, BadRequestError):
+        current_app.logger.warning(
+            "Groq BadRequestError during %s (status=%s)",
+            context,
+            getattr(exc, "status_code", "unknown"),
+        )
         return (
             jsonify(
                 {
@@ -195,6 +200,7 @@ def _handle_groq_error(exc: Exception, context: str):
             ),
             502,
         )
+    current_app.logger.exception("Unexpected error during %s", context)
     return (
         jsonify({"error": f"An unexpected error occurred during {context}."}),
         500,
