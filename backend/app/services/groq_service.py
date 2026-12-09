@@ -1,7 +1,7 @@
 import json
 import re
 import time
-from groq import Groq, RateLimitError
+from groq import BadRequestError, Groq, RateLimitError
 
 PLACEHOLDER_KEYS = {"", "your_actual_groq_api_key", "your_groq_api_key_here"}
 
