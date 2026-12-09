@@ -1,4 +1,5 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
+const _rawBase = (import.meta.env.VITE_API_BASE_URL || '/api').trim().replace(/\/+$/, '')
+const API_BASE_URL = _rawBase.endsWith('/api') ? _rawBase : `${_rawBase}/api`
 
 // In-memory CSRF token cache (never stored in localStorage or sessionStorage)
 let cachedCsrfToken = null
